@@ -1,34 +1,36 @@
 # Asistente Semántico de Nutrición, Alergias y Recetas
 
-Avance de Web Semántica y Ontologías, Universidad La Salle. El ejemplo usa una muestra didáctica de recetas arequipeñas y sus ingredientes, componentes, nutrientes, perfiles y sustituciones.
+Avance del curso Web Semántica y Ontologías de la Universidad La Salle.
 
-| Archivo | Contenido |
+Usamos el chupe de camarones y el rocoto relleno para mostrar cómo se pueden relacionar recetas arequipeñas con sus ingredientes, nutrientes y alérgenos. Con el chupe como ejemplo principal, consultamos qué ingredientes entran en conflicto con distintos perfiles alimentarios y exploramos una sustitución de la leche por bebida de almendras. El modelo también permite ver que la bebida contiene almendra y que el queso fresco de la receta sigue aportando lactosa.
+
+## Informe y archivos del proyecto
+
+| Archivo | Para qué sirve |
 | --- | --- |
-| ontologia_nutricion.owl | Modelo e individuos, exportados desde Protégé como RDF/XML |
-| datos_nutricion.ttl | El mismo grafo base en Turtle |
-| catalogo_prueba.ttl | Vocabulario y registro del segundo conjunto de datos |
-| alineacion.ttl | Dos equivalencias de esquema y un enlace entre individuos |
-| prueba_rdflib.py | Carga, recorrido RDF, consultas SPARQL y modificación en memoria |
+| [Informe de entrega (PDF)](Avance_Asistente_Semantico_de_Nutricion_Entrega.pdf) | Explica el modelo y muestra las capturas de Protégé y de la prueba en Python. |
+| [ontologia_nutricion.owl](ontologia_nutricion.owl) | Abre el modelo en Protégé y permite explorar sus clases, propiedades e individuos. |
+| [datos_nutricion.ttl](datos_nutricion.ttl) | Contiene el mismo grafo en formato Turtle. |
+| [catalogo_prueba.ttl](catalogo_prueba.ttl) | Incluye una versión del registro del chupe en un segundo esquema de ejemplo. |
+| [alineacion.ttl](alineacion.ttl) | Declara dos equivalencias entre esquemas y el enlace entre las URI de la misma receta. |
+| [prueba_rdflib.py](prueba_rdflib.py) | Carga los grafos y ejecuta las cuatro consultas SPARQL. |
+| [requirements.txt](requirements.txt) | Indica la versión de RDFLib usada en la prueba. |
 
-## Ejecutar en VS Code
+## Explorar el modelo en Protégé
 
-Abre la carpeta descomprimida y ejecuta en la terminal integrada de Windows:
+Abre `ontologia_nutricion.owl` con **File → Open**. En **Active ontology** se ven las 9 clases y los 20 individuos. Para ver el ejemplo del informe, entra en **Individuals by class → owl:Thing → Receta → ChupeCamarones**. Ahí aparecen los ingredientes registrados y las cuatro porciones.
+
+## Repetir la prueba en Python
+
+Descarga el repositorio completo desde **Code → Download ZIP**, descomprímelo y abre la carpeta en VS Code. Desde la terminal integrada de Windows, ejecuta estos comandos con Python 3 instalado.
 
 ```powershell
 py -m pip install -r requirements.txt
 py prueba_rdflib.py
 ```
 
-En Linux o macOS, usa `python3` en lugar de `py`. Si ya trabajas con un entorno virtual, activa ese entorno y usa su intérprete.
+En Linux o macOS puedes usar `python3` en lugar de `py`.
 
-La ejecución comprueba que el OWL y el Turtle representan el mismo grafo, recupera ingredientes y nutrientes, detecta seis conflictos registrados para el chupe, consulta la sustitución de leche y recupera el registro migrado REC-AQP-001. Una consulta ASK comprueba un cambio temporal de porciones y su reversión. Todas las consultas se ejecutan localmente.
+La prueba comprueba que OWL y Turtle contienen los mismos 173 triples. Después muestra seis conflictos registrados para el chupe, consulta el ingrediente sustituto, recupera el registro `REC-AQP-001` del catálogo y comprueba un cambio temporal en el número de porciones. Si todo se ejecuta correctamente, la última línea dice **Verificación completada**.
 
-## Abrir en Protégé
-
-Abre `ontologia_nutricion.owl` con **File → Open**. Revisa **Active ontology** para ver los conteos y **Individuals by class → Receta → ChupeCamarones** para ver las relaciones y los atributos del ejemplo.
-
-El catálogo simula la migración de la versión de prueba del chupe. El código REC-AQP-001 conserva la referencia a la misma receta bajo dos URI. La salida de conflictos depende de los ingredientes y relaciones registrados. La muestra parcial sirve para probar el modelo y no establece la aptitud de una receta completa.
-
-## Preparar las ligas de entrega
-
-Sube el contenido de esta carpeta a un repositorio de GitHub. Abre por separado el OWL, el Turtle base, el Python y el Turtle de alineación, y copia la URL de cada archivo. Incluye también el catálogo de prueba y el archivo de dependencias para que el docente pueda reproducir la ejecución.
+Usamos una muestra parcial para probar las consultas. Sus resultados se limitan a los ingredientes, alérgenos y restricciones registrados en el grafo.
