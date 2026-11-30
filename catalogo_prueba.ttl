@@ -1,0 +1,19 @@
+@prefix cat: <https://example.org/catalogo-arequipeno#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Segundo esquema didáctico. La ficha deriva del mismo registro REC-AQP-001.
+cat:RecetaCatalogada a owl:Class ;
+    rdfs:comment "Preparación culinaria descrita por ingredientes y un número de porciones. La URI identifica la receta, no su ficha documental."@es .
+cat:numeroRaciones a owl:DatatypeProperty ;
+    rdfs:domain cat:RecetaCatalogada ; rdfs:range xsd:integer ;
+    rdfs:comment "Número de porciones que rinde la receta completa."@es .
+cat:idReceta a owl:DatatypeProperty ;
+    rdfs:domain cat:RecetaCatalogada ; rdfs:range xsd:string .
+cat:versionCatalogo a owl:AnnotationProperty .
+
+cat:Receta001 a owl:NamedIndividual, cat:RecetaCatalogada ;
+    cat:idReceta "REC-AQP-001" ; cat:numeroRaciones 4 ;
+    cat:versionCatalogo "Muestra académica 1.0" ;
+    rdfs:comment "URI alternativa asignada a la receta REC-AQP-001 al migrarla al catálogo de prueba."@es .

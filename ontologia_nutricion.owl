@@ -1,0 +1,521 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://proyecto.org/nutri#"
+     xml:base="http://proyecto.org/nutri"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:nutri="http://proyecto.org/nutri#">
+    <owl:Ontology rdf:about="http://proyecto.org/nutri">
+        <rdfs:comment xml:lang="es">Modelo inicial con datos didácticos de recetas arequipeñas.</rdfs:comment>
+        <rdfs:label xml:lang="es">Asistente Semántico de Nutrición, Alergias y Recetas</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://proyecto.org/nutri#aportaNutriente -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#aportaNutriente">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#Nutriente"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#contieneAlergeno -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#contieneAlergeno">
+        <rdfs:subPropertyOf rdf:resource="http://proyecto.org/nutri#contieneComponente"/>
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#Alergeno"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#contieneComponente -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#contieneComponente">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#ComponenteAlimentario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#cuantificaNutriente -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#cuantificaNutriente">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#AporteNutricional"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#Nutriente"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#paraPerfil -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#paraPerfil">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Sustitucion"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#PerfilDietario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#prohibeCategoria -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#prohibeCategoria">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#PerfilDietario"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#CategoriaIngrediente"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#prohibeComponente -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#prohibeComponente">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#PerfilDietario"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#ComponenteAlimentario"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#reemplazaIngrediente -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#reemplazaIngrediente">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Sustitucion"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#tieneAporte -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#tieneAporte">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#AporteNutricional"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#tieneCategoria -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#tieneCategoria">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#CategoriaIngrediente"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#tieneIngrediente -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#tieneIngrediente">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Receta"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#usaSustituto -->
+
+    <owl:ObjectProperty rdf:about="http://proyecto.org/nutri#usaSustituto">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Sustitucion"/>
+        <rdfs:range rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://proyecto.org/nutri#cantidadPor100g -->
+
+    <owl:DatatypeProperty rdf:about="http://proyecto.org/nutri#cantidadPor100g">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#AporteNutricional"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#codigoReceta -->
+
+    <owl:DatatypeProperty rdf:about="http://proyecto.org/nutri#codigoReceta">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Receta"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#nombre -->
+
+    <owl:DatatypeProperty rdf:about="http://proyecto.org/nutri#nombre">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#origenRegional -->
+
+    <owl:DatatypeProperty rdf:about="http://proyecto.org/nutri#origenRegional">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Receta"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#porciones -->
+
+    <owl:DatatypeProperty rdf:about="http://proyecto.org/nutri#porciones">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Receta"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#proporcionVolumen -->
+
+    <owl:DatatypeProperty rdf:about="http://proyecto.org/nutri#proporcionVolumen">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#Sustitucion"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment xml:lang="es">Volumen del sustituto dividido por el volumen del ingrediente original.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://proyecto.org/nutri#unidad -->
+
+    <owl:DatatypeProperty rdf:about="http://proyecto.org/nutri#unidad">
+        <rdfs:domain rdf:resource="http://proyecto.org/nutri#AporteNutricional"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://proyecto.org/nutri#Alergeno -->
+
+    <owl:Class rdf:about="http://proyecto.org/nutri#Alergeno">
+        <rdfs:subClassOf rdf:resource="http://proyecto.org/nutri#ComponenteAlimentario"/>
+        <rdfs:label xml:lang="es">Alérgeno</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://proyecto.org/nutri#AporteNutricional -->
+
+    <owl:Class rdf:about="http://proyecto.org/nutri#AporteNutricional">
+        <rdfs:label xml:lang="es">Aporte nutricional</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://proyecto.org/nutri#CategoriaIngrediente -->
+
+    <owl:Class rdf:about="http://proyecto.org/nutri#CategoriaIngrediente">
+        <rdfs:label xml:lang="es">Categoría de ingrediente</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://proyecto.org/nutri#ComponenteAlimentario -->
+
+    <owl:Class rdf:about="http://proyecto.org/nutri#ComponenteAlimentario">
+        <rdfs:label xml:lang="es">Componente alimentario</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://proyecto.org/nutri#Ingrediente -->
+
+    <owl:Class rdf:about="http://proyecto.org/nutri#Ingrediente">
+        <rdfs:label xml:lang="es">Ingrediente</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://proyecto.org/nutri#Nutriente -->
+
+    <owl:Class rdf:about="http://proyecto.org/nutri#Nutriente">
+        <rdfs:label xml:lang="es">Nutriente</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://proyecto.org/nutri#PerfilDietario -->
+
+    <owl:Class rdf:about="http://proyecto.org/nutri#PerfilDietario">
+        <rdfs:label xml:lang="es">Perfil dietario</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://proyecto.org/nutri#Receta -->
+
+    <owl:Class rdf:about="http://proyecto.org/nutri#Receta">
+        <rdfs:label xml:lang="es">Receta</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://proyecto.org/nutri#Sustitucion -->
+
+    <owl:Class rdf:about="http://proyecto.org/nutri#Sustitucion">
+        <rdfs:label xml:lang="es">Sustitución</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://proyecto.org/nutri#Almendra -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#Almendra">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Alergeno"/>
+        <nombre>Almendra</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#AporteLecheProteina -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#AporteLecheProteina">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#AporteNutricional"/>
+        <cuantificaNutriente rdf:resource="http://proyecto.org/nutri#Proteina"/>
+        <cantidadPor100g rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.2</cantidadPor100g>
+        <unidad>g</unidad>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#BebidaAlmendra -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#BebidaAlmendra">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <contieneAlergeno rdf:resource="http://proyecto.org/nutri#Almendra"/>
+        <tieneCategoria rdf:resource="http://proyecto.org/nutri#OrigenVegetal"/>
+        <nombre>Bebida de almendras</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#Camaron -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#Camaron">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <contieneAlergeno rdf:resource="http://proyecto.org/nutri#Crustaceos"/>
+        <tieneCategoria rdf:resource="http://proyecto.org/nutri#OrigenAnimal"/>
+        <nombre>Camarón</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#ChupeCamarones -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#ChupeCamarones">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Receta"/>
+        <tieneIngrediente rdf:resource="http://proyecto.org/nutri#Camaron"/>
+        <tieneIngrediente rdf:resource="http://proyecto.org/nutri#LecheVaca"/>
+        <tieneIngrediente rdf:resource="http://proyecto.org/nutri#QuesoFresco"/>
+        <codigoReceta>REC-AQP-001</codigoReceta>
+        <nombre>Chupe de camarones arequipeño</nombre>
+        <origenRegional>Arequipa</origenRegional>
+        <porciones rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</porciones>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#Crustaceos -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#Crustaceos">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Alergeno"/>
+        <nombre>Crustáceos</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#Lactosa -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#Lactosa">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#ComponenteAlimentario"/>
+        <nombre>Lactosa</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#LecheVaca -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#LecheVaca">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <aportaNutriente rdf:resource="http://proyecto.org/nutri#Proteina"/>
+        <contieneAlergeno rdf:resource="http://proyecto.org/nutri#ProteinasLeche"/>
+        <contieneComponente rdf:resource="http://proyecto.org/nutri#Lactosa"/>
+        <tieneAporte rdf:resource="http://proyecto.org/nutri#AporteLecheProteina"/>
+        <tieneCategoria rdf:resource="http://proyecto.org/nutri#OrigenAnimal"/>
+        <nombre>Leche de vaca</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#OrigenAnimal -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#OrigenAnimal">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#CategoriaIngrediente"/>
+        <nombre>Origen animal</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#OrigenVegetal -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#OrigenVegetal">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#CategoriaIngrediente"/>
+        <nombre>Origen vegetal</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#Proteina -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#Proteina">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Nutriente"/>
+        <nombre>Proteína</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#ProteinasLeche -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#ProteinasLeche">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Alergeno"/>
+        <nombre>Proteínas de la leche</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#QuesoFresco -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#QuesoFresco">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <contieneAlergeno rdf:resource="http://proyecto.org/nutri#ProteinasLeche"/>
+        <contieneComponente rdf:resource="http://proyecto.org/nutri#Lactosa"/>
+        <tieneCategoria rdf:resource="http://proyecto.org/nutri#OrigenAnimal"/>
+        <nombre>Queso fresco</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#Rocoto -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#Rocoto">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Ingrediente"/>
+        <tieneCategoria rdf:resource="http://proyecto.org/nutri#OrigenVegetal"/>
+        <nombre>Rocoto</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#RocotoRelleno -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#RocotoRelleno">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Receta"/>
+        <tieneIngrediente rdf:resource="http://proyecto.org/nutri#QuesoFresco"/>
+        <tieneIngrediente rdf:resource="http://proyecto.org/nutri#Rocoto"/>
+        <codigoReceta>REC-AQP-002</codigoReceta>
+        <nombre>Rocoto relleno arequipeño</nombre>
+        <origenRegional>Arequipa</origenRegional>
+        <porciones rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</porciones>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#SinAlmendra -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#SinAlmendra">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#PerfilDietario"/>
+        <prohibeComponente rdf:resource="http://proyecto.org/nutri#Almendra"/>
+        <nombre>Sin almendra</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#SinCrustaceos -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#SinCrustaceos">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#PerfilDietario"/>
+        <prohibeComponente rdf:resource="http://proyecto.org/nutri#Crustaceos"/>
+        <nombre>Sin crustáceos</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#SinLactosa -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#SinLactosa">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#PerfilDietario"/>
+        <prohibeComponente rdf:resource="http://proyecto.org/nutri#Lactosa"/>
+        <nombre>Sin lactosa</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#SustitucionLecheAlmendra -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#SustitucionLecheAlmendra">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#Sustitucion"/>
+        <paraPerfil rdf:resource="http://proyecto.org/nutri#SinLactosa"/>
+        <reemplazaIngrediente rdf:resource="http://proyecto.org/nutri#LecheVaca"/>
+        <usaSustituto rdf:resource="http://proyecto.org/nutri#BebidaAlmendra"/>
+        <proporcionVolumen rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</proporcionVolumen>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://proyecto.org/nutri#Vegano -->
+
+    <owl:NamedIndividual rdf:about="http://proyecto.org/nutri#Vegano">
+        <rdf:type rdf:resource="http://proyecto.org/nutri#PerfilDietario"/>
+        <prohibeCategoria rdf:resource="http://proyecto.org/nutri#OrigenAnimal"/>
+        <nombre>Vegano</nombre>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

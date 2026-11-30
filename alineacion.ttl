@@ -1,0 +1,12 @@
+@prefix nutri: <http://proyecto.org/nutri#> .
+@prefix cat: <https://example.org/catalogo-arequipeno#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Ambos esquemas usan sus clases para la misma noción de preparación culinaria.
+nutri:Receta owl:equivalentClass cat:RecetaCatalogada .
+
+# Ambas propiedades cuentan las porciones de la preparación completa como entero.
+nutri:porciones owl:equivalentProperty cat:numeroRaciones .
+
+# Se enlaza el mismo registro migrado (REC-AQP-001), no dos recetas homónimas.
+nutri:ChupeCamarones owl:sameAs cat:Receta001 .

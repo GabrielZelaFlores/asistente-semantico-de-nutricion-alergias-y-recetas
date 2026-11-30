@@ -1,0 +1,122 @@
+@prefix nutri: <http://proyecto.org/nutri#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://proyecto.org/nutri> a owl:Ontology ;
+    rdfs:label "Asistente Semántico de Nutrición, Alergias y Recetas"@es ;
+    rdfs:comment "Modelo inicial con datos didácticos de recetas arequipeñas."@es .
+
+# Clases del dominio
+nutri:Receta a owl:Class ; rdfs:label "Receta"@es .
+nutri:Ingrediente a owl:Class ; rdfs:label "Ingrediente"@es .
+nutri:ComponenteAlimentario a owl:Class ; rdfs:label "Componente alimentario"@es .
+nutri:Alergeno a owl:Class ; rdfs:subClassOf nutri:ComponenteAlimentario ;
+    rdfs:label "Alérgeno"@es .
+nutri:Nutriente a owl:Class ; rdfs:label "Nutriente"@es .
+nutri:AporteNutricional a owl:Class ; rdfs:label "Aporte nutricional"@es .
+nutri:Sustitucion a owl:Class ; rdfs:label "Sustitución"@es .
+nutri:PerfilDietario a owl:Class ; rdfs:label "Perfil dietario"@es .
+nutri:CategoriaIngrediente a owl:Class ; rdfs:label "Categoría de ingrediente"@es .
+
+# Propiedades de objeto
+nutri:tieneIngrediente a owl:ObjectProperty ;
+    rdfs:domain nutri:Receta ; rdfs:range nutri:Ingrediente .
+nutri:contieneComponente a owl:ObjectProperty ;
+    rdfs:domain nutri:Ingrediente ; rdfs:range nutri:ComponenteAlimentario .
+nutri:contieneAlergeno a owl:ObjectProperty ;
+    rdfs:subPropertyOf nutri:contieneComponente ;
+    rdfs:domain nutri:Ingrediente ; rdfs:range nutri:Alergeno .
+nutri:tieneCategoria a owl:ObjectProperty ;
+    rdfs:domain nutri:Ingrediente ; rdfs:range nutri:CategoriaIngrediente .
+nutri:aportaNutriente a owl:ObjectProperty ;
+    rdfs:domain nutri:Ingrediente ; rdfs:range nutri:Nutriente .
+nutri:tieneAporte a owl:ObjectProperty ;
+    rdfs:domain nutri:Ingrediente ; rdfs:range nutri:AporteNutricional .
+nutri:cuantificaNutriente a owl:ObjectProperty ;
+    rdfs:domain nutri:AporteNutricional ; rdfs:range nutri:Nutriente .
+nutri:prohibeComponente a owl:ObjectProperty ;
+    rdfs:domain nutri:PerfilDietario ; rdfs:range nutri:ComponenteAlimentario .
+nutri:prohibeCategoria a owl:ObjectProperty ;
+    rdfs:domain nutri:PerfilDietario ; rdfs:range nutri:CategoriaIngrediente .
+nutri:reemplazaIngrediente a owl:ObjectProperty ;
+    rdfs:domain nutri:Sustitucion ; rdfs:range nutri:Ingrediente .
+nutri:usaSustituto a owl:ObjectProperty ;
+    rdfs:domain nutri:Sustitucion ; rdfs:range nutri:Ingrediente .
+nutri:paraPerfil a owl:ObjectProperty ;
+    rdfs:domain nutri:Sustitucion ; rdfs:range nutri:PerfilDietario .
+
+# Propiedades de datos
+nutri:nombre a owl:DatatypeProperty ; rdfs:range xsd:string .
+nutri:codigoReceta a owl:DatatypeProperty ;
+    rdfs:domain nutri:Receta ; rdfs:range xsd:string .
+nutri:origenRegional a owl:DatatypeProperty ;
+    rdfs:domain nutri:Receta ; rdfs:range xsd:string .
+nutri:porciones a owl:DatatypeProperty ;
+    rdfs:domain nutri:Receta ; rdfs:range xsd:integer .
+nutri:cantidadPor100g a owl:DatatypeProperty ;
+    rdfs:domain nutri:AporteNutricional ; rdfs:range xsd:decimal .
+nutri:unidad a owl:DatatypeProperty ;
+    rdfs:domain nutri:AporteNutricional ; rdfs:range xsd:string .
+nutri:proporcionVolumen a owl:DatatypeProperty ;
+    rdfs:domain nutri:Sustitucion ; rdfs:range xsd:decimal ;
+    rdfs:comment "Volumen del sustituto dividido por el volumen del ingrediente original."@es .
+
+# Recetas de la muestra. Se registran ingredientes seleccionados.
+nutri:ChupeCamarones a owl:NamedIndividual, nutri:Receta ;
+    nutri:nombre "Chupe de camarones arequipeño" ;
+    nutri:codigoReceta "REC-AQP-001" ; nutri:origenRegional "Arequipa" ;
+    nutri:porciones 4 ;
+    nutri:tieneIngrediente nutri:Camaron, nutri:LecheVaca, nutri:QuesoFresco .
+
+nutri:RocotoRelleno a owl:NamedIndividual, nutri:Receta ;
+    nutri:nombre "Rocoto relleno arequipeño" ;
+    nutri:codigoReceta "REC-AQP-002" ; nutri:origenRegional "Arequipa" ;
+    nutri:porciones 4 ;
+    nutri:tieneIngrediente nutri:Rocoto, nutri:QuesoFresco .
+
+# Ingredientes, componentes y categorías
+nutri:Camaron a owl:NamedIndividual, nutri:Ingrediente ;
+    nutri:nombre "Camarón" ; nutri:tieneCategoria nutri:OrigenAnimal ;
+    nutri:contieneAlergeno nutri:Crustaceos .
+nutri:LecheVaca a owl:NamedIndividual, nutri:Ingrediente ;
+    nutri:nombre "Leche de vaca" ; nutri:tieneCategoria nutri:OrigenAnimal ;
+    nutri:contieneComponente nutri:Lactosa ;
+    nutri:contieneAlergeno nutri:ProteinasLeche ;
+    nutri:aportaNutriente nutri:Proteina ; nutri:tieneAporte nutri:AporteLecheProteina .
+nutri:QuesoFresco a owl:NamedIndividual, nutri:Ingrediente ;
+    nutri:nombre "Queso fresco" ; nutri:tieneCategoria nutri:OrigenAnimal ;
+    nutri:contieneComponente nutri:Lactosa ;
+    nutri:contieneAlergeno nutri:ProteinasLeche .
+nutri:Rocoto a owl:NamedIndividual, nutri:Ingrediente ;
+    nutri:nombre "Rocoto" ; nutri:tieneCategoria nutri:OrigenVegetal .
+nutri:BebidaAlmendra a owl:NamedIndividual, nutri:Ingrediente ;
+    nutri:nombre "Bebida de almendras" ; nutri:tieneCategoria nutri:OrigenVegetal ;
+    nutri:contieneAlergeno nutri:Almendra .
+
+nutri:Crustaceos a owl:NamedIndividual, nutri:Alergeno ; nutri:nombre "Crustáceos" .
+nutri:ProteinasLeche a owl:NamedIndividual, nutri:Alergeno ; nutri:nombre "Proteínas de la leche" .
+nutri:Almendra a owl:NamedIndividual, nutri:Alergeno ; nutri:nombre "Almendra" .
+nutri:Lactosa a owl:NamedIndividual, nutri:ComponenteAlimentario ; nutri:nombre "Lactosa" .
+nutri:OrigenAnimal a owl:NamedIndividual, nutri:CategoriaIngrediente ; nutri:nombre "Origen animal" .
+nutri:OrigenVegetal a owl:NamedIndividual, nutri:CategoriaIngrediente ; nutri:nombre "Origen vegetal" .
+
+# La cantidad es ilustrativa y depende del ingrediente y del nutriente.
+nutri:Proteina a owl:NamedIndividual, nutri:Nutriente ; nutri:nombre "Proteína" .
+nutri:AporteLecheProteina a owl:NamedIndividual, nutri:AporteNutricional ;
+    nutri:cuantificaNutriente nutri:Proteina ; nutri:cantidadPor100g 3.2 ; nutri:unidad "g" .
+
+nutri:SinLactosa a owl:NamedIndividual, nutri:PerfilDietario ;
+    nutri:nombre "Sin lactosa" ; nutri:prohibeComponente nutri:Lactosa .
+nutri:SinCrustaceos a owl:NamedIndividual, nutri:PerfilDietario ;
+    nutri:nombre "Sin crustáceos" ; nutri:prohibeComponente nutri:Crustaceos .
+nutri:SinAlmendra a owl:NamedIndividual, nutri:PerfilDietario ;
+    nutri:nombre "Sin almendra" ; nutri:prohibeComponente nutri:Almendra .
+nutri:Vegano a owl:NamedIndividual, nutri:PerfilDietario ;
+    nutri:nombre "Vegano" ; nutri:prohibeCategoria nutri:OrigenAnimal .
+
+nutri:SustitucionLecheAlmendra a owl:NamedIndividual, nutri:Sustitucion ;
+    nutri:reemplazaIngrediente nutri:LecheVaca ;
+    nutri:usaSustituto nutri:BebidaAlmendra ;
+    nutri:paraPerfil nutri:SinLactosa ;
+    nutri:proporcionVolumen 1.0 .
