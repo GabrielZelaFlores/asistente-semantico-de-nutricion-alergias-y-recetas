@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente semántico de nutrición</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header><strong>Nutrición semántica</strong><span>Recetas arequipeñas</span></header>
+  <main>
+    <section class="hero">
+      <p class="contexto">Universidad La Salle · Web Semántica y Ontologías</p>
+      <h1>Asistente de nutrición,<br>alergias y recetas</h1>
+      <p>Explora ingredientes, restricciones y sustituciones registradas en el grafo.</p>
+      <form method="get">
+        <label>Receta<select name="receta">
+          {% for clave, (uri, etiqueta) in recetas.items() %}
+            <option value="{{ clave }}" {% if clave == seleccion %}selected{% endif %}>{{ etiqueta }}</option>
+          {% endfor %}
+        </select></label>
+        <button>Consultar receta</button>
+        <button class="secundario" name="fuente" value="wikidata">Integrar Wikidata</button>
+      </form>
+    </section>
+    <section class="resumen">
+      <div><h2>{{ nombre }}</h2><p>{{ codigo }} · {{ porciones }} porciones registradas</p></div>
+      <p class="nota">Muestra didáctica con ingredientes parciales. Una consulta sin conflictos no acredita que la receta sea apta.</p>
+    </section>
+    <div class="resultados">
+    {% for titulo, columnas, consulta, filas in resultados %}
+      <section class="tarjeta" id="consulta-{{ loop.index }}">
+        <h2>{{ titulo }}</h2>
+        {% if loop.last and errores %}<p role="status">Wikidata no respondió para {{ errores | join(', ') }}. Las consultas locales siguen disponibles.</p>{% endif %}
+        {% if filas %}
+          <div class="tabla"><table><thead><tr>{% for columna in columnas %}<th scope="col">{{ columna }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for fila in filas %}<tr>{% for valor in fila %}<td>{% if columnas[loop.index0] == 'Fuente' %}<a href="{{ valor }}" rel="noopener noreferrer">Wikidata {{ valor|string|replace('https://www.wikidata.org/wiki/', '') }}</a>{% else %}{{ valor if valor is not none else 'Sin dato' }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+        {% elif loop.last and not en_linea %}<p>Pulsa «Integrar Wikidata» para recuperar las referencias externas de esta receta.</p>
+        {% elif loop.last and not errores %}<p>La receta no tiene ingredientes vinculados con Wikidata en esta muestra.</p>
+        {% else %}<p>Sin resultados registrados para esta receta.</p>{% endif %}
+        <details><summary>Ver consulta SPARQL</summary><pre>{{ consulta | trim }}</pre></details>
+      </section>
+    {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

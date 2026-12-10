@@ -1,0 +1,8 @@
+@prefix nutri: <http://proyecto.org/nutri#> .
+@prefix ext: <http://proyecto.org/nutri/integracion#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+# El concepto de leche en Wikidata tiene un alcance más amplio que la leche de vaca.
+nutri:LecheVaca skos:relatedMatch wd:Q8495 .
+wd:Q8495 ext:identificador "Q8495" .
