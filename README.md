@@ -2,6 +2,16 @@
 
 Este proyecto del curso Web Semántica y Ontologías usa dos recetas arequipeñas, el chupe de camarones y el rocoto relleno. En el chupe, por ejemplo, podemos ver qué ingredientes aportan lactosa, consultar el cambio de leche por bebida de almendras y revisar qué alérgeno figura en esa alternativa.
 
+## Equipo
+
+La ontología, los datos RDF y las consultas del avance se trabajaron en equipo.
+
+- [@GabrielZelaFlores](https://github.com/GabrielZelaFlores)
+- [@JuanHuamaniVasquez](https://github.com/JuanHuamaniVasquez)
+- [@MelvinYabar](https://github.com/MelvinYabar)
+- [@Ange228](https://github.com/Ange228)
+- [@Nella999](https://github.com/Nella999)
+
 ## Ejecutar la aplicación
 
 Abre una terminal en la carpeta del proyecto y ejecuta:
@@ -34,6 +44,8 @@ Selecciona el chupe y pulsa **Integrar Wikidata**. En la última tabla aparece l
 ## Explorar el modelo en Protégé
 
 Abre `ontologia_nutricion.owl` con **File → Open**. En **Active ontology** se ven las 9 clases y los 20 individuos. Para ver el ejemplo del informe, entra en **Individuals by class → owl:Thing → Receta → ChupeCamarones**. Ahí aparecen los ingredientes registrados y las cuatro porciones.
+
+En el grafo, `tieneIngrediente` enlaza el chupe con el camarón, la leche de vaca y el queso fresco. La consulta de conflictos compara los componentes y las categorías de esos ingredientes con las prohibiciones de cada perfil. La consulta de sustituciones muestra por separado la alternativa y su alérgeno registrado. Así se puede comprobar que una sustitución afecta a un ingrediente y que los demás siguen en la receta.
 
 ## Repetir la prueba en Python
 
