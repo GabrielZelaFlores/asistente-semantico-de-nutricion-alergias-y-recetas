@@ -12,6 +12,17 @@ La ontología, los datos RDF y las consultas del avance se trabajaron en equipo.
 - [@Ange228](https://github.com/Ange228)
 - [@Nella999](https://github.com/Nella999)
 
+### Aportes individuales acordados
+
+| Integrante | Tarea |
+| --- | --- |
+| Juan | Documentar una consulta SPARQL. Incluir la receta elegida, el código de la consulta y el resultado obtenido. |
+| Melvin | Comprobar qué ocurre si Wikidata no responde. Describir el mensaje que muestra la aplicación y qué resultados locales siguen disponibles. |
+| Angélica | Añadir un ejemplo RDF que explique un conflicto alimentario. Mostrar cómo se conectan la receta, el ingrediente, el componente y el perfil. |
+| Brunella | Ejecutar la aplicación desde una copia limpia y corregir en esta guía cualquier paso que falte para ponerla en marcha. |
+
+Cada integrante puede subir su cambio desde su cuenta y abrir un pull request hacia `main`. Al integrar el pull request, se conserva el commit con su autoría.
+
 ## Ejecutar la aplicación
 
 Abre una terminal en la carpeta del proyecto y ejecuta:
