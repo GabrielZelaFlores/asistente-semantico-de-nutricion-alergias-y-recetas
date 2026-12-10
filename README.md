@@ -1,31 +1,35 @@
 # Asistente Semántico de Nutrición, Alergias y Recetas
 
+Este proyecto del curso Web Semántica y Ontologías usa dos recetas arequipeñas, el chupe de camarones y el rocoto relleno. En el chupe, por ejemplo, podemos ver qué ingredientes aportan lactosa, consultar el cambio de leche por bebida de almendras y revisar qué alérgeno figura en esa alternativa.
+
 ## Ejecutar la aplicación
+
+Abre una terminal en la carpeta del proyecto y ejecuta:
 
 ```powershell
 py -m pip install -r requirements.txt
 py app.py
 ```
 
-Abre <http://127.0.0.1:5050>. Selecciona una receta para consultar sus ingredientes, conflictos, sustituciones y correspondencias. Cada panel permite ver la consulta SPARQL ejecutada.
+Abre <http://127.0.0.1:5050>. Elige una receta y pulsa **Consultar receta**. Puedes abrir **Ver consulta SPARQL** debajo de cada tabla para revisar de dónde sale el resultado. En Linux o macOS, usa `python3` en lugar de `py`.
 
-El botón **Integrar Wikidata** consulta la API REST sin clave. `fuentes.ttl` relaciona la leche de vaca del grafo con el concepto de leche de Wikidata. Los resultados externos se añaden al grafo en memoria. Si la API no responde, las consultas locales siguen disponibles.
+## Probar la integración con Wikidata
 
-Avance del curso Web Semántica y Ontologías de la Universidad La Salle.
-
-Usamos el chupe de camarones y el rocoto relleno para mostrar cómo se pueden relacionar recetas arequipeñas con sus ingredientes, nutrientes y alérgenos. Con el chupe como ejemplo principal, consultamos qué ingredientes entran en conflicto con distintos perfiles alimentarios y exploramos una sustitución de la leche por bebida de almendras. El modelo también permite ver que la bebida contiene almendra y que el queso fresco de la receta sigue aportando lactosa.
+Selecciona el chupe y pulsa **Integrar Wikidata**. En la última tabla aparece la referencia de «Leche de vaca» al [concepto de leche de Wikidata](https://www.wikidata.org/wiki/Q8495). Decidimos usar `skos:relatedMatch` porque ese concepto abarca también leche de otros mamíferos. La consulta usa Internet y no necesita clave. Si Wikidata no responde, puedes seguir consultando la receta local.
 
 ## Informe y archivos del proyecto
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| [Informe de entrega (PDF)](Avance_Asistente_Semantico_de_Nutricion_Entrega.pdf) | Explica el modelo y muestra las capturas de Protégé y de la prueba en Python. |
+| [Informe del avance (PDF)](Avance_Asistente_Semantico_de_Nutricion_Entrega.pdf) | Explica el modelo inicial y muestra las capturas de Protégé y de la prueba en Python. |
+| [app.py](app.py) | Arranca Flask y ejecuta las cinco consultas que se muestran en la aplicación. |
+| [wikidata.py](wikidata.py) y [fuentes.ttl](fuentes.ttl) | Consultan la API REST y definen qué ingrediente del grafo se vincula con Wikidata. |
 | [ontologia_nutricion.owl](ontologia_nutricion.owl) | Abre el modelo en Protégé y permite explorar sus clases, propiedades e individuos. |
 | [datos_nutricion.ttl](datos_nutricion.ttl) | Contiene el mismo grafo en formato Turtle. |
 | [catalogo_prueba.ttl](catalogo_prueba.ttl) | Incluye una versión del registro del chupe en un segundo esquema de ejemplo. |
 | [alineacion.ttl](alineacion.ttl) | Declara dos equivalencias entre esquemas y el enlace entre las URI de la misma receta. |
 | [prueba_rdflib.py](prueba_rdflib.py) | Carga los grafos y ejecuta las cuatro consultas SPARQL. |
-| [requirements.txt](requirements.txt) | Indica la versión de RDFLib usada en la prueba. |
+| [requirements.txt](requirements.txt) | Fija las versiones de Flask y RDFLib. |
 
 ## Explorar el modelo en Protégé
 
@@ -33,14 +37,11 @@ Abre `ontologia_nutricion.owl` con **File → Open**. En **Active ontology** se 
 
 ## Repetir la prueba en Python
 
-Descarga el repositorio completo desde **Code → Download ZIP**, descomprímelo y abre la carpeta en VS Code. Desde la terminal integrada de Windows, ejecuta estos comandos con Python 3 instalado.
+Con las dependencias instaladas, ejecuta:
 
 ```powershell
-py -m pip install -r requirements.txt
 py prueba_rdflib.py
 ```
-
-En Linux o macOS puedes usar `python3` en lugar de `py`.
 
 La prueba comprueba que OWL y Turtle contienen los mismos 173 triples. Después muestra seis conflictos registrados para el chupe, consulta el ingrediente sustituto, recupera el registro `REC-AQP-001` del catálogo y comprueba un cambio temporal en el número de porciones. Si todo se ejecuta correctamente, la última línea dice **Verificación completada**.
 

@@ -1,19 +1,12 @@
 """Explorador local del grafo de nutrición."""
 
-import json
-from urllib.error import URLError
-from urllib.request import Request, urlopen
-
 from flask import Flask, render_template, request
-from rdflib import Graph, Literal, Namespace, RDF, RDFS, URIRef
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib import Graph, RDF
 
 from prueba_rdflib import CARPETA, CONFLICTOS, INTEGRACION, NUTRI, PREFIJOS, SUSTITUCIONES
+from wikidata import integrar_wikidata
 
 app = Flask(__name__)
-EXT = Namespace("http://proyecto.org/nutri/integracion#")
-API = "https://www.wikidata.org/w/rest.php/wikibase/v1/entities/items/"
-WD = "https://www.wikidata.org/wiki/"
 
 INGREDIENTES = PREFIJOS + """
 SELECT ?ingrediente ?categoria WHERE {
@@ -50,34 +43,6 @@ def cargar_grafo():
     for archivo in ("datos_nutricion.ttl", "catalogo_prueba.ttl", "alineacion.ttl", "fuentes.ttl"):
         grafo.parse(CARPETA / archivo, format="turtle")
     return grafo
-
-
-def integrar_wikidata(grafo, receta):
-    errores = []
-    for ingrediente in grafo.objects(receta, NUTRI.tieneIngrediente):
-        for referencia in grafo.objects(ingrediente, SKOS.relatedMatch):
-            qid = str(grafo.value(referencia, EXT.identificador))
-            fuente = API + qid
-            solicitud = Request(fuente, headers={
-                "Accept": "application/json",
-                "User-Agent": "NutriSemantica/1.0 (https://github.com/GabrielZelaFlores/asistente-semantico-de-nutricion-alergias-y-recetas)",
-            })
-            try:
-                with urlopen(solicitud, timeout=5) as respuesta:
-                    datos = json.load(respuesta)
-                if datos["id"] != qid:
-                    raise ValueError("Identificador inesperado")
-                etiquetas = datos["labels"]
-                idioma = "es" if etiquetas.get("es") else "en"
-                etiqueta = etiquetas[idioma]
-                grafo.add((referencia, RDFS.label, Literal(etiqueta, lang=idioma)))
-                grafo.add((referencia, DCTERMS.source, URIRef(WD + qid)))
-                descripcion = datos.get("descriptions", {}).get(idioma)
-                if descripcion:
-                    grafo.add((referencia, DCTERMS.description, Literal(descripcion, lang=idioma)))
-            except (URLError, OSError, ValueError, KeyError, TypeError):
-                errores.append(str(grafo.value(ingrediente, NUTRI.nombre)))
-    return errores
 
 
 @app.get("/")
