@@ -1,5 +1,16 @@
 # Asistente Semántico de Nutrición, Alergias y Recetas
 
+## Ejecutar la aplicación
+
+```powershell
+py -m pip install -r requirements.txt
+py app.py
+```
+
+Abre <http://127.0.0.1:5050>. Selecciona una receta para consultar sus ingredientes, conflictos, sustituciones y correspondencias. Cada panel permite ver la consulta SPARQL ejecutada.
+
+El botón **Integrar Wikidata** consulta la API REST sin clave. `fuentes.ttl` relaciona la leche de vaca del grafo con el concepto de leche de Wikidata. Los resultados externos se añaden al grafo en memoria. Si la API no responde, las consultas locales siguen disponibles.
+
 Avance del curso Web Semántica y Ontologías de la Universidad La Salle.
 
 Usamos el chupe de camarones y el rocoto relleno para mostrar cómo se pueden relacionar recetas arequipeñas con sus ingredientes, nutrientes y alérgenos. Con el chupe como ejemplo principal, consultamos qué ingredientes entran en conflicto con distintos perfiles alimentarios y exploramos una sustitución de la leche por bebida de almendras. El modelo también permite ver que la bebida contiene almendra y que el queso fresco de la receta sigue aportando lactosa.
